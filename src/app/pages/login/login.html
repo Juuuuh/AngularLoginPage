@@ -2,8 +2,32 @@
   title="Login into your account"
   primaryButtonText="Login Now"
   secundaryButtonText="Signup Now"
+  (submit)="submit()"
+  (navigate)="navigate()"
+  [disabledPrimaryBtn]="!loginForm.valid"
 >
   <form [formGroup]="loginForm">
-    
+    <app-primary-input
+        formControlName="email"
+        inputName="email"
+        type="email"
+        label="Email"
+        placeholder="jhondoe@email.com"
+    >
+        <img src="assets/svg/mail-icon.svg"/>
+    </app-primary-input>
+
+    <app-primary-input
+        formControlName="password"
+        inputName="password"
+        type="password"
+        label="Password"
+        placeholder="••••••••"
+    >
+        <img src="assets/svg/password-icon.svg"/>
+    </app-primary-input>
+
+    <span>Forgot password?</span>
+
   </form>
 </app-default-login-layout>
